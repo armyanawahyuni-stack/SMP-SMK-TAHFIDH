@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Nilai - TAHFIDH ALBAHROIN</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card p-4 shadow-sm">
+            <h4 class="text-success mb-4">Input Asesmen & Nilai Raport</h4>
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Siswa</label>
+                        <input type="text" class="form-control" value="Ahmad Zaki" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Mata Pelajaran</label>
+                        <input type="text" class="form-control" value="Tahfidh / Al-Qur'an">
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Nilai Bidang Pengetahuan (Harian)</label>
+                        <input type="number" id="pengetahuan" class="form-control" oninput="hitungNilai()" min="0" max="100">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Nilai Asesmen Tengah (ATS)</label>
+                        <input type="number" id="ats" class="form-control" oninput="hitungNilai()" min="0" max="100">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Nilai Asesmen Akhir (AAS)</label>
+                        <input type="number" id="aas" class="form-control" oninput="hitungNilai()" min="0" max="100">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><strong>Nilai Akhir (Otomatis)</strong></label>
+                        <input type="number" id="nilai_akhir" class="form-control bg-warning font-weight-bold" readonly>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Unduh Dokumen (PDF)</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function hitungNilai() {
+            let nPengetahuan = parseFloat(document.getElementById('pengetahuan').value) || 0;
+            let nAts = parseFloat(document.getElementById('ats').value) || 0;
+            let nAas = parseFloat(document.getElementById('aas').value) || 0;
+            
+            // Rumus bobot: (2xHarian + 1xATS + 1xAAS) / 4
+            let total = ((nPengetahuan * 2) + nAts + nAas) / 4;
+            
+            document.getElementById('nilai_akhir').value = Math.round(total);
+        }
+    </script>
+</body>
+</html>
